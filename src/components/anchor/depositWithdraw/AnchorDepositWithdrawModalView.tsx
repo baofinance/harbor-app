@@ -2,6 +2,7 @@
 
 import React from "react";
 import { flushSync } from "react-dom";
+import { canFundEthereumUsdc } from "@/utils/anchorUsdcFunding";
 import { parseEther, formatEther, parseUnits, formatUnits } from "viem";
 import {
   formatTokenAmount18,
@@ -821,6 +822,29 @@ export function AnchorDepositWithdrawModalView(
                       }}
                       betweenTokenAndAmount={
                         <>
+                        {isConnected && !isProcessing && isUSDC && wagmiSelectedAssetBalanceEnabled &&
+                          canFundEthereumUsdc({
+                            marketChainId,
+                            walletChainId: effectiveChainId,
+                            tokenAddress: selectedAssetAddress,
+                            balance: wagmiSelectedAssetResult,
+                          }) && (
+                            <details className="mt-2 text-xs text-[#1E4775]">
+                              <summary className="cursor-pointer">Get USDC on Ethereum via Bitpont</summary>
+                              <p className="my-2">
+                                Bitpont may earn fees. Verify the receiving wallet and costs, then
+                                return here to deposit separately.
+                              </p>
+                              <a className="block py-1 underline" target="_blank" rel="noopener noreferrer"
+                                href="https://www.bitpont.com/swap/ethereum/eth/usdc/#swap-workspace">
+                                Swap ETH on Ethereum
+                              </a>
+                              <a className="block py-1 underline" target="_blank" rel="noopener noreferrer"
+                                href="https://www.bitpont.com/bridge/polygon/usdc/ethereum/usdc/#bridgeTicket">
+                                Bridge USDC from Polygon
+                              </a>
+                            </details>
+                          )}
                         {!isCollateralOnlyChain && anyTokenDeposit.needsSwap && selectedDepositAsset && amount && parseFloat(amount) > 0 && (() => {
                           const isSwappingToUSDC = anyTokenDeposit.swapTargetToken !== "ETH";
                           const targetToken = isSwappingToUSDC ? "USDC" : nativeTokenLabel;
