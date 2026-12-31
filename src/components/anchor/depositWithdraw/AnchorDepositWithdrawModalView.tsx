@@ -843,6 +843,22 @@ export function AnchorDepositWithdrawModalView(
                                 href="https://www.bitpont.com/bridge/polygon/usdc/ethereum/usdc/#bridgeTicket">
                                 Bridge USDC from Polygon
                               </a>
+                              <a className="block py-1 underline" target="_blank" rel="noopener noreferrer"
+                                href="https://www.bitpont.com/bridge/base/usdc/ethereum/usdc/#bridgeTicket">
+                                Bridge Base USDC
+                              </a>
+                              <a className="block py-1 underline" target="_blank" rel="noopener noreferrer"
+                                href="https://www.bitpont.com/bridge/arbitrum/usdc/ethereum/usdc/#bridgeTicket">
+                                Bridge Arbitrum USDC
+                              </a>
+                              <a className="block py-1 underline" target="_blank" rel="noopener noreferrer"
+                                href="https://www.bitpont.com/bridge/solana/usdc/ethereum/usdc/#bridgeTicket">
+                                Bridge Solana USDC
+                              </a>
+                              <a className="block py-1 underline" target="_blank" rel="noopener noreferrer"
+                                href="https://www.bitpont.com/bridge/evm-56/usdc/ethereum/usdc/#bridgeTicket">
+                                Bridge Binance-Peg USDC on BNB Smart Chain
+                              </a>
                             </details>
                           )}
                         {!isCollateralOnlyChain && anyTokenDeposit.needsSwap && selectedDepositAsset && amount && parseFloat(amount) > 0 && (() => {
